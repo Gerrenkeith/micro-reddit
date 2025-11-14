@@ -1,11 +1,16 @@
 <h1>users</h1>
 
+Our app has <%= User.public_count %> Users and counting!
+
 <ul>
     <% @users.each do |user| %>
+        <% unless user.archived? %>
         <li>
             <%= link_to user.name, user %>
         </li> 
+        <% end %>
     <% end %>
 </ul>
 
+<%= link_to "New User", new_user_path %>
 

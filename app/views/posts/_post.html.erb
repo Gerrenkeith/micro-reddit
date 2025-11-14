@@ -1,0 +1,22 @@
+  <% unless post.archived? %>
+  <h2>
+    <%= post.title %>
+ </h2>
+  <p>
+    <%= post.body %>
+ </p>
+  <ul>
+    <li><%= link_to "Edit", edit_user_post_path(@user, post) %></li>
+    <li><%= link_to "Delete", [post.user, post], data: {
+                  turbo_method: :delete,
+                  turbo_confirm: "Are you sure?"
+                } %></li>
+  </ul>
+
+  <h2>Comments</h2>
+  <%= render post.comments %>
+
+  <h2>Add a comment:</h2>
+  <%= render "comments/form", user: post.user, post: post, comment: post.comments.build %>
+
+ <% end %>

@@ -1,3 +1,21 @@
-
-    <h1>Name: <%= @user.name %></h1>
+   <%= link_to "Back", users_path %>
+   <h1>Name: <%= @user.name %></h1>
     <p>Username: <%= @user.username %></p>
+
+    <h1><%= @user.name%></h1>
+
+<p><%= @user.username%></p>
+
+<ul>
+  <li><%= link_to "Edit", edit_user_path(@user) %></li>
+    <li><%= link_to "Delete", user_path(@user), data: {
+                    turbo_method: :delete,
+                    turbo_confirm: "Are you sure?"
+                  } %></li>
+</ul>
+
+<h2>Posts</h2>
+<%= render @user.posts %>
+
+<h2>Add a post:</h2>
+<%= render "posts/form", user: @user, post: @user.posts.build %>

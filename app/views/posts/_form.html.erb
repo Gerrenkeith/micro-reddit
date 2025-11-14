@@ -1,0 +1,17 @@
+<%= form_with model: [user, post] do |form| %>
+    <p>
+        <%= form.label :title %><br>
+        <%= form.text_field :title %>
+    </p>
+    <p>
+        <%= form.label :body %><br>
+        <%= form.text_area :body %>
+    </p>
+    <div>
+        <%= form.label :status %><br>
+        <%= form.select :status, Visible::VALID_STATUSES, selected: 'public' %>
+    </div>
+    <p>
+        <%= form.submit %>
+    </p>
+<% end %>
